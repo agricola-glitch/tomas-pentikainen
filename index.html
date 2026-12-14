@@ -67,12 +67,10 @@ strong{font-weight:600}
 .hero .copy{display:flex;flex-direction:column;justify-content:center;padding:150px 56px 150px max(32px,calc((100vw - 1376px)/2 + 32px));position:relative;z-index:2}
 .hero .who{font-weight:500;font-size:18px;margin:0 0 20px;color:var(--ink-50)}
 .hero h1{font-weight:300;font-size:clamp(38px,4.6vw,66px);line-height:1.07;letter-spacing:-.03em;margin:0 0 36px;max-width:820px}
-.capsule{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;border:1px solid rgba(10,10,10,.16);border-radius:999px;padding:5px;width:max-content;max-width:100%;font-size:14px;background:rgba(255,255,255,.5)}
-.capsule span{background:#fff;border-radius:999px;padding:5px 11px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;font-size:11.5px;box-shadow:0 0 0 1px var(--line)}
-.capsule a{padding:4px 12px 4px 6px;font-weight:400}
+.hero-cta{align-self:flex-start;margin-top:18px;gap:8px}
 .hero .photo{position:relative}
 .hero .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
-.hero .photo::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,var(--light) 0%,rgba(245,245,247,.5) 10%,rgba(245,245,247,0) 30%)}
+.hero .photo::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(245,245,247,1) 0%,rgba(245,245,247,0.95) 3.8%,rgba(245,245,247,0.85) 7.5%,rgba(245,245,247,0.7) 11.2%,rgba(245,245,247,0.5) 15.5%,rgba(245,245,247,0.3) 19.7%,rgba(245,245,247,0.15) 23.4%,rgba(245,245,247,0.05) 27.2%,rgba(245,245,247,0) 30%)}
 .hero .worked{position:absolute;left:0;right:0;bottom:0;z-index:3;border-top:1px solid var(--line);background:rgba(255,255,255,.66);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .hero .worked .wrap{display:flex;align-items:center;flex-wrap:wrap;gap:14px 44px;padding-top:20px;padding-bottom:20px}
 .lbl{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-50);font-weight:500}
@@ -84,7 +82,7 @@ strong{font-weight:600}
 @media (max-width:900px){
   .hero{grid-template-columns:1fr;min-height:auto}
   .hero .photo{order:-1;height:64svh;min-height:420px}
-  .hero .photo::before{background:linear-gradient(0deg,var(--light) 0%,rgba(245,245,247,.4) 18%,rgba(245,245,247,0) 42%)}
+  .hero .photo::before{background:linear-gradient(0deg,rgba(245,245,247,1) 0%,rgba(245,245,247,0.95) 5.2%,rgba(245,245,247,0.85) 10.5%,rgba(245,245,247,0.7) 15.8%,rgba(245,245,247,0.5) 21.6%,rgba(245,245,247,0.3) 27.5%,rgba(245,245,247,0.15) 32.8%,rgba(245,245,247,0.05) 38%,rgba(245,245,247,0) 42%)}
   .hero .copy{padding:4px 16px 170px}
 }
 
@@ -106,17 +104,15 @@ section{padding:140px 0}
 .card:hover .media .bg{transform:scale(1.06)}
 .card .media img{position:relative;z-index:1;max-width:56%;max-height:34%;width:auto;height:auto}
 .card .media .mark{position:relative;z-index:1;color:#fff;text-align:center;font-weight:600;letter-spacing:-.03em;font-size:clamp(24px,2.3vw,34px);line-height:1.05}
-.card .media .mark small{display:block;font-weight:300;font-size:15px;letter-spacing:0;margin-top:8px;opacity:.92}
+.card .media .mark small{display:block;font-weight:400;font-size:15px;letter-spacing:0;margin-top:8px;opacity:.92}
 .card h3{font-weight:500;font-size:20px;letter-spacing:-.01em;margin:16px 0 2px}
 .card p{margin:0 0 12px;color:var(--ink-50);font-size:18px}
-.tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
-.tags li{font-size:10.5px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;background:rgba(10,10,10,.06);border-radius:999px;padding:5px 10px}
 
 /* NUMBERS */
 .numbers{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:64px}
 .numbers div{padding:44px 32px;text-align:center}
 .numbers div+div{border-left:1px solid var(--line)}
-.numbers b{display:block;font-weight:300;font-size:clamp(48px,5.6vw,84px);letter-spacing:-.045em;line-height:1}
+.numbers b{display:block;font-variant-numeric:tabular-nums;font-weight:300;font-size:clamp(48px,5.6vw,84px);letter-spacing:-.045em;line-height:1}
 .numbers span{display:block;margin-top:14px;color:var(--ink-50);font-size:17px}
 @media (max-width:760px){.numbers{grid-template-columns:1fr}.numbers div+div{border-left:0;border-top:1px solid var(--line)}}
 .note{text-align:center;color:var(--ink-50);font-size:16px;margin:22px 0 0}
@@ -135,12 +131,12 @@ section{padding:140px 0}
 .panel .visual{aspect-ratio:1/1;border-radius:6px;position:relative;overflow:hidden;display:grid;place-items:center}
 .panel .visual img{position:relative;z-index:1;max-width:54%;max-height:28%;width:auto;height:auto}
 .panel .visual .mark{position:relative;z-index:1;color:#fff;font-weight:600;font-size:clamp(28px,3vw,44px);letter-spacing:-.03em;text-align:center;line-height:1.05}
-.panel blockquote{margin:0 0 22px;font-weight:300;font-size:clamp(26px,2.6vw,38px);line-height:1.18;letter-spacing:-.025em}
+.panel blockquote{text-indent:-.4em;margin:0 0 22px;font-weight:300;font-size:clamp(26px,2.6vw,38px);line-height:1.18;letter-spacing:-.025em}
 .panel .by{font-size:13px;letter-spacing:.06em;text-transform:uppercase;font-weight:500;margin:0 0 26px;line-height:1.55}
 .panel ul{margin:0 0 28px;padding:0;list-style:none}
 .panel li{padding:12px 0;border-top:1px solid var(--line);font-size:17px}
 .panel li b{font-weight:500}
-.pill{display:inline-flex;align-items:center;background:#00c2e8;color:#0a0a0a;font-weight:500!important;border-radius:999px;padding:11px 20px;font-weight:400;font-size:16px;transition:transform .15s}
+.pill{display:inline-flex;white-space:nowrap;align-items:center;background:#00c2e8;color:#0a0a0a;font-weight:500!important;border-radius:999px;padding:11px 20px;font-weight:400;font-size:16px;transition:transform .15s}
 .pill:hover{transform:translateY(-1px);background:#00b2d6}
 @media (max-width:900px){.panel{grid-template-columns:1fr;gap:32px;padding:24px}.panel .visual{aspect-ratio:16/10}}
 
@@ -214,8 +210,6 @@ html,body{overflow-x:hidden}
   .hero .worked .lbl{display:block;text-align:center;margin-bottom:16px}
   .hero .worked ul{justify-content:center;gap:18px 24px}
   .hero .worked img{height:calc(var(--h) * .8)}
-  .capsule{width:auto;border-radius:18px}
-  .capsule a{word-break:break-all}
 }
 @media (max-width:760px){
   .nav nav{display:none}
@@ -230,8 +224,6 @@ html,body{overflow-x:hidden}
 }
 @media (max-width:420px){
   .hero h1{font-size:34px}
-  .capsule span{font-size:10.5px;padding:4px 9px}
-  .capsule a{font-size:13px}
 }
 .tl .lg{flex:none}
 .tl .lg img{flex:none}
@@ -287,13 +279,9 @@ html,body{overflow-x:hidden}
 .qs-note b{color:var(--ink);font-weight:500}
 .qs-note i{font-style:normal;color:#00a6cc}
 .qs-note:hover span{text-decoration:underline;text-underline-offset:3px}
-.qs-dots{display:flex;gap:8px;margin:6px 6px 0}
-.qs-dots button{width:8px;height:8px;border-radius:999px;border:0;padding:0;background:rgba(10,10,10,.18);cursor:pointer;transition:width .3s,background .3s}
-.qs-dots button.on{width:24px;background:#00c2e8}
-.qs-dots button:focus-visible{outline:2px solid #00c2e8;outline-offset:3px}
 .qs-static{display:none;list-style:none;margin:12px 0 0;padding:0;font-size:15px;line-height:1.7}
 .qs-static a{color:var(--ink-50)}
-.no-js .qs-box,.no-js .qs-note,.no-js .qs-dots{display:none}.no-js .qs-static{display:block}
+.no-js .qs-box,.no-js .qs-note{display:none}.no-js .qs-static{display:block}
 
 /* RESULTS VIZ (motion cards) */
 #results .numbers>div{display:flex;flex-direction:column;align-items:center}
@@ -345,7 +333,7 @@ html,body{overflow-x:hidden}
 </style>
 <script src="/consent.js" defer></script>
 <script data-goatcounter="https://tomaspentikainen.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<script src="/aurora.js?v=10" defer></script>
+<script src="/aurora.js?v=11" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -365,15 +353,14 @@ html,body{overflow-x:hidden}
 
 <div class="hero" id="top">
   <div class="copy">
-    <p class="who">Tomas Pentikäinen · Content strategist</p>
+    <p class="who">Tomas Pentikäinen · Content strategist · Helsinki, remote worldwide</p>
     <h1>I get brands found in <strong class="sky">Finnish search</strong> and <strong class="sky">AI answers</strong>.</h1>
     <div class="qs" id="qs" aria-label="Real Finnish searches I work with">
       <div class="qs-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20 20"/></svg><span class="qs-text" lang="fi"></span><span class="qs-caret" aria-hidden="true"></span></div>
       <a class="qs-note" href="/finnish-seo/"><b></b> <span></span> <i aria-hidden="true">→</i></a>
-      <div class="qs-dots"><button type="button" aria-label="Show the search tekoäly hakukoneoptimointi" data-i="0"></button><button type="button" aria-label="Show the search osakesäästötili" data-i="1"></button><button type="button" aria-label="Show the search pöytävaraus helsinki" data-i="2"></button><button type="button" aria-label="Show the search lenkkarit" data-i="3"></button><button type="button" aria-label="Show the search toimituskulut" data-i="4"></button><button type="button" aria-label="Show the search kengät naisille" data-i="5"></button><button type="button" aria-label="Show the search kuusi palaa" data-i="6"></button></div>
       <ul class="qs-static"><li><a href="/finnish-seo/"><span lang="fi">tekoäly hakukoneoptimointi</span> · AI search optimization</a></li><li><a href="/finnish-seo/do-you-need-a-finnish-website/"><span lang="fi">osakesäästötili</span> · equity savings account</a></li><li><a href="/finnish-seo/finnish-website-localization/"><span lang="fi">pöytävaraus helsinki</span> · table booking Helsinki</a></li><li><a href="/finnish-seo/finnish-keyword-research/"><span lang="fi">lenkkarit</span> · trainers</a></li><li><a href="/finnish-seo/finnish-website-localization/"><span lang="fi">toimituskulut</span> · delivery costs</a></li><li><a href="/finnish-seo/finnish-keyword-research/"><span lang="fi">kengät naisille</span> · women's shoes</a></li><li><a href="/finnish-seo/do-you-need-a-finnish-website/"><span lang="fi">kuusi palaa</span> · six pieces, or the spruce is burning?</a></li></ul>
     </div>
-    <div class="capsule"><span>Helsinki</span><span>Remote worldwide</span><a href="mailto:tomas@tomaspentikainen.com">tomas@tomaspentikainen.com</a></div>
+    <a class="pill hero-cta" href="#contact">Let's talk <i aria-hidden="true">&rarr;</i></a>
   </div>
   <div class="photo">
     <img src="portfolio-tomas.jpg" width="544" height="820" fetchpriority="high" decoding="async" alt="Tomas Pentikäinen, Finnish SEO specialist in Helsinki">
@@ -405,32 +392,26 @@ html,body{overflow-x:hidden}
       <a class="card rv" href="#case-coinmotion">
         <div class="media"><div class="bg" style="background:linear-gradient(135deg,#004086 0%,#0066c0 55%,#009ac0 100%)"></div><img loading="lazy" decoding="async" src="logo-coinmotion.png" alt="Coinmotion" width="535" height="68"></div>
         <h3>Coinmotion</h3><p>Content strategy, SEO and creator campaigns in a market where trust decides the sale</p>
-        <ul class="tags"><li>SEO</li><li>Content strategy</li><li>Creators</li></ul>
       </a>
       <a class="card rv" href="#case-restaurants">
         <div class="media"><div class="bg" style="background:radial-gradient(120% 90% at 70% 10%,#3a3b39 0%,#202120 55%,#121312 100%)"></div><img loading="lazy" decoding="async" src="logo-shelter.png" alt="Shelter" width="750" height="225"></div>
         <h3>Shelter</h3><p>MICHELIN Guide restaurant. Traffic, rankings and AI visibility up sharply, and more bookings to show for it</p>
-        <ul class="tags"><li>Local SEO</li><li>Localization</li><li>Reporting</li></ul>
       </a>
       <a class="card rv" href="#case-retail">
         <div class="media"><div class="bg" style="background:linear-gradient(135deg,#0a0a0a 0%,#262626 55%,#525252 100%)"></div><img loading="lazy" decoding="async" class="wht" src="logo-jd.svg" alt="JD Sports" width="316" height="316" style="max-height:44%"></div>
         <h3>JD Sports</h3><p>Finnish team of five that grew the site to €20,000 a day in sales</p>
-        <ul class="tags"><li>Copywriting</li><li>Localization</li><li>E-commerce</li></ul>
       </a>
       <a class="card rv" href="#case-coinmotion">
         <div class="media"><div class="bg" style="background:linear-gradient(135deg,#004086 0%,#0066c0 55%,#009ac0 100%)"></div><div class="stack"><img loading="lazy" decoding="async" src="logo-coinmotion.png" alt="Coinmotion" width="535" height="68"><span class="sep" aria-hidden="true"></span><span class="bt w"><img loading="lazy" decoding="async" src="logo-bittiraha.png" alt="" width="115" height="139">Bittiraha</span></div></div>
         <h3>Coinmotion &amp; Bittiraha</h3><p>Search and AI visibility for two Finnish crypto brands</p>
-        <ul class="tags"><li>GEO</li><li>AI search</li><li>Content</li></ul>
       </a>
       <a class="card rv" href="#case-restaurants">
         <div class="media"><div class="bg" style="background:radial-gradient(120% 90% at 70% 10%,#6a2a2c 0%,#461c1d 55%,#2c1112 100%)"></div><img loading="lazy" decoding="async" src="logo-teller-yellow.svg" alt="Teller" width="350" height="167" style="max-height:40%"></div>
         <h3>Teller</h3><p>No. 16 on Finland's 50 Best. An English-only site given Finnish titles and meta, built on what Finnish diners search</p>
-        <ul class="tags"><li>Local SEO</li><li>Finnish meta</li><li>GA4 / GSC</li></ul>
       </a>
       <a class="card rv" href="#case-retail">
         <div class="media"><div class="bg" style="background:linear-gradient(135deg,#c2410c 0%,#ff5000 55%,#ffb48a 100%)"></div><img loading="lazy" decoding="async" class="wht" src="logo-size.png" alt="size?" width="640" height="234"></div>
         <h3>size?</h3><p>Digital Marketing Executive for JD Sports Fashion's premium sneaker brand</p>
-        <ul class="tags"><li>Market entry</li><li>Digital marketing</li><li>E-commerce</li></ul>
       </a>
     </div>
   </div>
@@ -452,7 +433,6 @@ html,body{overflow-x:hidden}
   <div class="wrap">
     <div class="blackblock rv">
       <div class="head">
-        <p class="small-cap" style="color:#8ee3f5">How I work</p>
         <h2 id="how-h">Senior work, <strong>without the agency overhead</strong>.</h2>
         <p>You work directly with me, with no account managers or hand-offs on your invoice. You pay for senior work and nothing else.</p>
       </div>
@@ -537,7 +517,7 @@ html,body{overflow-x:hidden}
 <section id="about" aria-labelledby="about-h" style="padding-top:40px">
   <div class="wrap about">
     <div class="rv">
-      <h2 id="about-h">A little <strong>about me</strong>.</h2>
+      <h2 id="about-h">Who you'd be working with</h2>
       <p>I'm energetic but thoughtful. I get excited about new ideas quickly, but I like to understand what we're trying to achieve before I dive in.</p>
       <p>I've lived in Amsterdam, studied in Madrid and worked closely with clients in the UK and Canada. I like working with people who see things differently from me. I'm fairly direct, and I appreciate the same honesty in return.</p>
       <p>Give me a clear goal and some room to work, and I'll take responsibility for getting it done. Outside work I run, play floorball and follow football, films and pop culture.</p>
@@ -561,7 +541,7 @@ html,body{overflow-x:hidden}
 
 <section id="clients" aria-labelledby="clients-h">
   <div class="wrap">
-    <div class="statement"><h2 id="clients-h" class="rv">Brands I've <strong>worked with</strong>.</h2></div>
+    <div class="statement"><h2 id="clients-h" class="rv">Brands I've worked with</h2></div>
     <div class="wall rv">
       <a href="https://www.netflix.com" target="_blank" rel="noopener" aria-label="Netflix (opens in a new tab)"><img loading="lazy" decoding="async" src="logo-netflix.svg" alt="Netflix" width="1024" height="277"></a>
       <a href="https://www.jdsports.fi" target="_blank" rel="noopener" aria-label="JD Sports (opens in a new tab)"><img loading="lazy" decoding="async" src="logo-jd.svg" alt="JD Sports" width="316" height="316" style="max-height:40%"></a>
@@ -577,7 +557,7 @@ html,body{overflow-x:hidden}
 
 <section id="contact" class="contact wash" aria-labelledby="contact-h">
   <div class="wrap rv">
-    <h2 id="contact-h">Let's work <strong>together</strong>.</h2>
+    <h2 id="contact-h">Got a Finnish market to crack?</h2>
     <p>SEO, AI search visibility and content for the Finnish market.</p>
     <form class="cform" id="cform" novalidate>
       <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">

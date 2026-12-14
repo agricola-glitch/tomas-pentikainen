@@ -44,8 +44,8 @@
     '.js-aurora .hero,.js-aurora .lp-hero,.js-aurora .art-hero,.js-aurora .nf,.js-aurora .wash{background:transparent!important}' +
     // the hero photo dissolves into whatever is behind it instead of into a grey overlay
     '.js-aurora .hero .photo::before{display:none}' +
-    '.js-aurora .hero .photo img{-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 32%);mask-image:linear-gradient(90deg,transparent 0%,#000 32%)}' +
-    '@media (max-width:900px){.js-aurora .hero .photo img{-webkit-mask-image:linear-gradient(0deg,transparent 0%,#000 40%);mask-image:linear-gradient(0deg,transparent 0%,#000 40%)}}' +
+    '.js-aurora .hero .photo img{-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,0) 0%,rgba(0,0,0,0.05) 4%,rgba(0,0,0,0.15) 8%,rgba(0,0,0,0.3) 12%,rgba(0,0,0,0.5) 16.5%,rgba(0,0,0,0.7) 21%,rgba(0,0,0,0.85) 25%,rgba(0,0,0,0.95) 29%,rgba(0,0,0,1) 32%);mask-image:linear-gradient(90deg,rgba(0,0,0,0) 0%,rgba(0,0,0,0.05) 4%,rgba(0,0,0,0.15) 8%,rgba(0,0,0,0.3) 12%,rgba(0,0,0,0.5) 16.5%,rgba(0,0,0,0.7) 21%,rgba(0,0,0,0.85) 25%,rgba(0,0,0,0.95) 29%,rgba(0,0,0,1) 32%)}' +
+    '@media (max-width:900px){.js-aurora .hero .photo img{-webkit-mask-image:linear-gradient(0deg,rgba(0,0,0,0) 0%,rgba(0,0,0,0.05) 5%,rgba(0,0,0,0.15) 10%,rgba(0,0,0,0.3) 15%,rgba(0,0,0,0.5) 20.6%,rgba(0,0,0,0.7) 26.2%,rgba(0,0,0,0.85) 31.2%,rgba(0,0,0,0.95) 36.2%,rgba(0,0,0,1) 40%);mask-image:linear-gradient(0deg,rgba(0,0,0,0) 0%,rgba(0,0,0,0.05) 5%,rgba(0,0,0,0.15) 10%,rgba(0,0,0,0.3) 15%,rgba(0,0,0,0.5) 20.6%,rgba(0,0,0,0.7) 26.2%,rgba(0,0,0,0.85) 31.2%,rgba(0,0,0,0.95) 36.2%,rgba(0,0,0,1) 40%)}}' +
     '.aurora-field{position:absolute;left:0;width:100%;z-index:-1;pointer-events:none;overflow:hidden}' +
     '.aurora-field canvas{display:block;width:100%;height:100%;filter:blur(24px)}';
   document.head.appendChild(css);
@@ -109,10 +109,10 @@
       }
     }
     place(); draw(t0 + index * 9000);
-    // The fields drift very slowly, so ~12 redraws a second look the same as 60 and cost a
+    // The fields drift very slowly, so ~24 redraws a second look the same as 60 and cost a
     // fraction (each redraw re-runs the CSS blur over the whole field). Motion starts only
     // after the page has loaded, and stops while the tab is hidden or the field is off-screen.
-    var visible = false, raf = 0, last = 0, FRAME = 1000 / 12;
+    var visible = false, raf = 0, last = 0, FRAME = 1000 / 24;
     function loop(now) {
       if (now - last >= FRAME) { last = now; draw(now); }
       if (visible && started && !document.hidden && !still) raf = requestAnimationFrame(loop);
